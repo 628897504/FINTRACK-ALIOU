@@ -1,0 +1,6 @@
+{
+  "name": "FINTRACK – Mon Budget Personnel",
+  "description": "Application web sécurisée de gestion des finances personnelles en Franc guinéen (GNF) avec suivi pluriannuel, budgets, épargne, opérations récurrentes, rapports PDF/Excel et sauvegardes automatiques.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
