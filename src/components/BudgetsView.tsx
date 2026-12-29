@@ -15,7 +15,7 @@ const PLACEHOLDER_EXAMPLES: Partial<Record<ExpenseCategory, string>> = {
   Nourriture: '1000000',
   'Parents et famille': '500000',
   Logement: '1000000',
-  Internet: '250000',
+  'Internet et crédit': '250000',
 };
 
 interface BudgetsViewProps {

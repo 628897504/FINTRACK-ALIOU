@@ -26,7 +26,7 @@ const TYPE_DEFAULT_CATEGORY: Record<RecurringType, ExpenseCategory> = {
   Loyer: 'Logement',
   Électricité: 'Factures et abonnements',
   Eau: 'Factures et abonnements',
-  Internet: 'Internet',
+  Internet: 'Internet et crédit',
   Abonnements: 'Factures et abonnements',
   'Autres factures régulières': 'Factures et abonnements',
 };

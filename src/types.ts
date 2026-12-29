@@ -23,7 +23,8 @@ export type ExpenseCategory =
   | 'Vêtements'
   | 'Chaussures'
   | 'Parie sportif'
-  | 'Internet'
+  | 'Internet et crédit'
+  | 'Étude et formation'
   | 'Autre';
 
 export const EXPENSE_CATEGORIES: ExpenseCategory[] = [
@@ -36,7 +37,8 @@ export const EXPENSE_CATEGORIES: ExpenseCategory[] = [
   'Vêtements',
   'Chaussures',
   'Parie sportif',
-  'Internet',
+  'Internet et crédit',
+  'Étude et formation',
   'Autre',
 ];
 

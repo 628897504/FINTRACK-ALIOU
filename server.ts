@@ -38,9 +38,15 @@ const EXPENSE_CATEGORIES = new Set([
   'Vêtements',
   'Chaussures',
   'Parie sportif',
-  'Internet',
+  'Internet et crédit',
+  'Étude et formation',
   'Autre',
 ]);
+
+function normalizeExpenseCategory(cat: string): string {
+  if (cat === 'Internet') return 'Internet et crédit';
+  return cat;
+}
 
 const PAYMENT_METHODS = new Set([
   'Espèces',
@@ -493,7 +499,8 @@ function cleanId(value: unknown): string {
 function sanitizeBudgetLimits(raw: unknown): Record<string, number> {
   const limits: Record<string, number> = {};
   if (!raw || typeof raw !== 'object') return limits;
-  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+  for (const [rawKey, v] of Object.entries(raw as Record<string, unknown>)) {
+    const k = normalizeExpenseCategory(rawKey);
     if (!EXPENSE_CATEGORIES.has(k)) continue;
     const num = Number(v);
     if (Number.isFinite(num) && num >= 0 && num <= 1_000_000_000_000) {
@@ -538,7 +545,7 @@ function sanitizeDataPayload(raw: unknown): FintrackData {
       const o = item as Record<string, unknown>;
       const amount = cleanAmount(o.amount);
       const date = cleanDate(o.date);
-      const category = cleanString(o.category, 60);
+      const category = normalizeExpenseCategory(cleanString(o.category, 60));
       const paymentMethod = cleanString(o.paymentMethod, 60);
       if (!amount || !date || !EXPENSE_CATEGORIES.has(category) || !PAYMENT_METHODS.has(paymentMethod)) {
         continue;
@@ -628,7 +635,7 @@ function sanitizeDataPayload(raw: unknown): FintrackData {
       const o = item as Record<string, unknown>;
       const label = cleanString(o.label, 120);
       const type = cleanString(o.type, 60);
-      const category = cleanString(o.category, 60);
+      const category = normalizeExpenseCategory(cleanString(o.category, 60));
       const paymentMethod = cleanString(o.paymentMethod, 60);
       const amount = cleanAmount(o.amount);
       const startMonth = cleanMonth(o.startMonth);
